@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/cursos.js" defer></script>
     </head>
 
     <body>
@@ -60,12 +63,12 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-        <main>
+                <main>
             <h1>Catálogo de cursos</h1>
             <p>Estos son los cursos que ofrece el centro este cuatrimestre.</p>
 
-            <!-- Buscador y filtro (de momento solo visual; funcionarán en el siguiente microhito) -->
-            <form class="filtros" action="#" method="get">
+            <!-- Buscador y filtro: JavaScript escucha sus eventos y vuelve a pintar las tarjetas -->
+            <form class="filtros" id="form-filtros" action="#" method="get">
                 <div>
                     <label for="buscar">Buscar curso</label>
                     <input type="search" id="buscar" name="buscar" placeholder="Nombre del curso">
@@ -75,50 +78,27 @@
                     <label for="estado">Estado</label>
                     <select id="estado" name="estado">
                         <option value="todos">Todos</option>
-                        <option value="activo">Activo</option>
+                        <option value="activo">Con plazas</option>
                         <option value="completo">Completo</option>
                     </select>
                 </div>
             </form>
 
-            <!-- Listado de cursos en tarjetas (contenido de ejemplo) -->
-            <div class="tarjetas">
-                <article class="tarjeta">
-                    <img src="../img/cursos/web.svg" alt="Cartel del curso de HTML y CSS" class="tarjeta-imagen">
-                    <h2>Desarrollo web con HTML y CSS</h2>
-                    <p>Aprende a crear páginas web desde cero.</p>
-                    <p><strong>Docente:</strong> Laura Gómez</p>
-                    <p><strong>Plazas:</strong> 20</p>
-                    <a href="detalle-curso.html" class="boton">Ver detalle</a>
-                </article>
+            <!-- Mensaje con el resultado de matricularse (lo rellena JavaScript) -->
+            <p id="mensaje-cursos" class="oculto" role="status"></p>
 
-                <article class="tarjeta">
-                    <img src="../img/cursos/javascript.svg" alt="Cartel del curso de JavaScript" class="tarjeta-imagen">
-                    <h2>Introducción a JavaScript</h2>
-                    <p>Primeros pasos en la programación del navegador.</p>
-                    <p><strong>Docente:</strong> Carlos Ruiz</p>
-                    <p><strong>Plazas:</strong> 15</p>
-                    <a href="detalle-curso.html" class="boton">Ver detalle</a>
-                </article>
+            <!-- Número de cursos que se están mostrando -->
+            <p id="contador-cursos" class="contador"></p>
 
-                <article class="tarjeta">
-                    <img src="../img/cursos/diseno.svg" alt="Cartel del curso de diseño gráfico" class="tarjeta-imagen">
-                    <h2>Diseño gráfico básico</h2>
-                    <p>Conceptos básicos de color, tipografía y composición.</p>
-                    <p><strong>Docente:</strong> Marta López</p>
-                    <p><strong>Plazas:</strong> 18</p>
-                    <a href="detalle-curso.html" class="boton">Ver detalle</a>
-                </article>
+            <!-- Contenedor vacío: las tarjetas se crean con JavaScript a partir del array "cursos" -->
+            <div class="tarjetas" id="lista-cursos"></div>
 
-                <article class="tarjeta">
-                    <img src="../img/cursos/ingles.svg" alt="Cartel del curso de inglés B1" class="tarjeta-imagen">
-                    <h2>Inglés B1</h2>
-                    <p>Mejora tu nivel de inglés para el día a día.</p>
-                    <p><strong>Docente:</strong> John Smith</p>
-                    <p><strong>Plazas:</strong> 25</p>
-                    <a href="detalle-curso.html" class="boton">Ver detalle</a>
-                </article>
-            </div>
+            <!-- Resumen con las matrículas activas del alumno (se actualiza al matricularse) -->
+            <section class="bloque" id="resumen" aria-live="polite">
+                <h2>Tus cursos activos</h2>
+                <ul id="resumen-lista"></ul>
+                <a href="mis-matriculas.html">Ver todas mis matrículas</a>
+            </section>
         </main>
 
         <!-- ====================================== -->

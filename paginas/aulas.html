@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/aulas.js" defer></script>
     </head>
 
     <body>
@@ -60,9 +63,14 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-        <main>
+                <main>
             <h1>Aulas</h1>
             <p>Espacios del centro donde se imparten los cursos.</p>
+
+            <!-- Casilla para filtrar: JavaScript escucha su evento "change" -->
+            <form class="filtros" action="#" method="get">
+                <label class="opcion"><input type="checkbox" id="solo-disponibles"> Mostrar solo las aulas disponibles</label>
+            </form>
 
             <!-- El div "tabla-contenedor" permite desplazar la tabla en pantallas pequeñas -->
             <div class="tabla-contenedor">
@@ -75,35 +83,12 @@
                             <th scope="col">Planta</th>
                             <th scope="col">Capacidad</th>
                             <th scope="col">Equipamiento</th>
+                            <th scope="col">Cursos</th>
                             <th scope="col">Estado</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Aula 1</td>
-                            <td>A</td>
-                            <td>1</td>
-                            <td>20</td>
-                            <td>Proyector y 20 ordenadores</td>
-                            <td>Disponible</td>
-                        </tr>
-                        <tr>
-                            <td>Aula 2</td>
-                            <td>A</td>
-                            <td>2</td>
-                            <td>30</td>
-                            <td>Proyector y pizarra digital</td>
-                            <td>Disponible</td>
-                        </tr>
-                        <tr>
-                            <td>Laboratorio</td>
-                            <td>B</td>
-                            <td>0</td>
-                            <td>15</td>
-                            <td>15 ordenadores</td>
-                            <td>En mantenimiento</td>
-                        </tr>
-                    </tbody>
+                    <!-- Las filas se crean con JavaScript a partir del array "aulas" -->
+                    <tbody id="tabla-aulas"></tbody>
                 </table>
             </div>
         </main>

@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/mis-matriculas.js" defer></script>
     </head>
 
     <body>
@@ -60,8 +63,10 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-        <main>
+                <main>
             <h1>Mis matrículas</h1>
+
+            <p id="mensaje-matriculas" class="oculto" role="status"></p>
 
             <section>
                 <h2>Cursos activos</h2>
@@ -72,15 +77,11 @@
                                 <th scope="col">Curso</th>
                                 <th scope="col">Fecha de matrícula</th>
                                 <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td><a href="detalle-curso.html">Desarrollo web con HTML y CSS</a></td>
-                                <td>20/10/2026</td>
-                                <td>Activa</td>
-                            </tr>
-                        </tbody>
+                        <!-- Filas creadas con JavaScript a partir del array "matriculas" -->
+                        <tbody id="tabla-activas"></tbody>
                     </table>
                 </div>
             </section>
@@ -96,21 +97,12 @@
                                 <th scope="col">Estado</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>Ofimática básica</td>
-                                <td>15/02/2026</td>
-                                <td>Finalizada</td>
-                            </tr>
-                            <tr>
-                                <td>Inglés A2</td>
-                                <td>10/01/2026</td>
-                                <td>Cancelada</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="tabla-historial"></tbody>
                     </table>
                 </div>
             </section>
+
+            <p><a href="cursos.html" class="boton">Buscar más cursos</a></p>
         </main>
 
         <!-- ====================================== -->

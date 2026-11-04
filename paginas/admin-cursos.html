@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/admin-cursos.js" defer></script>
     </head>
 
     <body>
@@ -80,9 +83,12 @@
                 </aside>
 
                 <section class="contenido-admin">
-                    <h1>Gestión de cursos</h1>
+                                        <h1>Gestión de cursos</h1>
+
+                    <p id="mensaje-admin" class="oculto" role="status"></p>
 
                     <h2>Listado de cursos</h2>
+                    <p id="contador-admin" class="contador"></p>
                     <div class="tabla-contenedor">
                         <table>
                             <thead>
@@ -90,54 +96,31 @@
                                     <th scope="col">Nombre</th>
                                     <th scope="col">Docente</th>
                                     <th scope="col">Aula</th>
-                                    <th scope="col">Plazas</th>
+                                    <th scope="col">Plazas libres</th>
                                     <th scope="col">Estado</th>
                                     <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Desarrollo web con HTML y CSS</td>
-                                    <td>Laura Gómez</td>
-                                    <td>Aula 1</td>
-                                    <td>20</td>
-                                    <td>Activo</td>
-                                    <td><button type="button" class="boton-pequeno">Editar</button> <button type="button" class="boton-pequeno boton-peligro">Eliminar</button></td>
-                                </tr>
-                                <tr>
-                                    <td>Introducción a JavaScript</td>
-                                    <td>Carlos Ruiz</td>
-                                    <td>Laboratorio</td>
-                                    <td>15</td>
-                                    <td>Activo</td>
-                                    <td><button type="button" class="boton-pequeno">Editar</button> <button type="button" class="boton-pequeno boton-peligro">Eliminar</button></td>
-                                </tr>
-                            </tbody>
+                            <!-- Filas creadas con JavaScript (js/admin-cursos.js) a partir del array "cursos" -->
+                            <tbody id="tabla-admin"></tbody>
                         </table>
                     </div>
 
-                    <!-- Formulario de alta con los campos del apartado 4.6 del enunciado -->
-                    <h2>Nuevo curso</h2>
-                    <form class="formulario-rejilla" action="#" method="get">
+                    <!-- El mismo formulario sirve para crear y para editar. "novalidate": valida JavaScript -->
+                    <h2 id="titulo-formulario">Nuevo curso</h2>
+                    <form class="formulario-rejilla" id="form-admin" action="#" method="get" novalidate>
                         <div>
                             <label for="curso-nombre">Nombre</label>
                             <input type="text" id="curso-nombre" name="nombre" required>
                         </div>
                         <div>
+                            <!-- Las opciones de docente y aula las crea JavaScript con los datos -->
                             <label for="curso-docente">Docente</label>
-                            <select id="curso-docente" name="docente">
-                                <option>Laura Gómez</option>
-                                <option>Carlos Ruiz</option>
-                                <option>Marta López</option>
-                            </select>
+                            <select id="curso-docente" name="docente"></select>
                         </div>
                         <div>
                             <label for="curso-aula">Aula</label>
-                            <select id="curso-aula" name="aula">
-                                <option>Aula 1</option>
-                                <option>Aula 2</option>
-                                <option>Laboratorio</option>
-                            </select>
+                            <select id="curso-aula" name="aula"></select>
                         </div>
                         <div>
                             <label for="curso-inicio">Fecha de inicio</label>
@@ -157,7 +140,12 @@
                         </div>
                         <div>
                             <label for="curso-imagen">Imagen</label>
-                            <input type="file" id="curso-imagen" name="imagen" accept="image/*">
+                            <select id="curso-imagen" name="imagen">
+                                <option value="web.svg">Desarrollo web</option>
+                                <option value="javascript.svg">JavaScript</option>
+                                <option value="diseno.svg">Diseño</option>
+                                <option value="ingles.svg">Idiomas</option>
+                            </select>
                         </div>
                         <div>
                             <label for="curso-estado">Estado</label>
@@ -170,8 +158,10 @@
                             <label for="curso-descripcion">Descripción</label>
                             <textarea id="curso-descripcion" name="descripcion" rows="3"></textarea>
                         </div>
-                        <div class="ancho-completo">
-                            <button type="submit" class="boton">Guardar curso</button>
+                        <div class="ancho-completo botones">
+                            <button type="submit" class="boton" id="boton-guardar">Guardar curso</button>
+                            <!-- Solo se ve mientras se edita un curso -->
+                            <button type="button" class="boton oculto" id="boton-cancelar">Cancelar edición</button>
                         </div>
                     </form>
                 </section>

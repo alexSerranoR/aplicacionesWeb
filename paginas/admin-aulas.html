@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/admin-aulas.js" defer></script>
     </head>
 
     <body>
@@ -82,6 +85,8 @@
                 <section class="contenido-admin">
                     <h1>Gestión de aulas</h1>
 
+                    <p id="mensaje-admin" class="oculto" role="status"></p>
+
                     <h2>Listado de aulas</h2>
                     <div class="tabla-contenedor">
                         <table>
@@ -95,29 +100,14 @@
                                     <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Aula 1</td>
-                                    <td>A</td>
-                                    <td>1</td>
-                                    <td>20</td>
-                                    <td>Disponible</td>
-                                    <td><button type="button" class="boton-pequeno">Editar</button> <button type="button" class="boton-pequeno boton-peligro">Eliminar</button></td>
-                                </tr>
-                                <tr>
-                                    <td>Laboratorio</td>
-                                    <td>B</td>
-                                    <td>0</td>
-                                    <td>15</td>
-                                    <td>En mantenimiento</td>
-                                    <td><button type="button" class="boton-pequeno">Editar</button> <button type="button" class="boton-pequeno boton-peligro">Eliminar</button></td>
-                                </tr>
-                            </tbody>
+                            <!-- Filas creadas con JavaScript a partir del array de datos -->
+                            <tbody id="tabla-admin"></tbody>
                         </table>
                     </div>
 
-                    <h2>Nueva aula</h2>
-                    <form class="formulario-rejilla" action="#" method="get">
+                    <h2 id="titulo-formulario">Nueva aula</h2>
+                    <!-- El mismo formulario sirve para crear y para editar. "novalidate": valida JavaScript -->
+                    <form class="formulario-rejilla" id="form-admin" action="#" method="get" novalidate>
                         <div>
                             <label for="aula-nombre">Nombre</label>
                             <input type="text" id="aula-nombre" name="nombre" required>
@@ -145,8 +135,10 @@
                             <label for="aula-equipamiento">Equipamiento</label>
                             <textarea id="aula-equipamiento" name="equipamiento" rows="2"></textarea>
                         </div>
-                        <div class="ancho-completo">
-                            <button type="submit" class="boton">Guardar aula</button>
+                        <div class="ancho-completo botones">
+                            <button type="submit" class="boton" id="boton-guardar">Guardar aula</button>
+                            <!-- Solo se ve mientras se edita -->
+                            <button type="button" class="boton oculto" id="boton-cancelar">Cancelar edición</button>
                         </div>
                     </form>
                 </section>

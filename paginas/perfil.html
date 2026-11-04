@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/perfil.js" defer></script>
     </head>
 
     <body>
@@ -65,15 +68,16 @@
                 <h1>Mi perfil</h1>
 
                 <!-- Datos que el usuario puede modificar (apartado 4.6 del enunciado) -->
-                <form action="#" method="get">
+                <!-- Los valores los rellena JavaScript con los datos del usuario (js/perfil.js) -->
+                <form id="form-perfil" action="#" method="get" novalidate>
                     <label for="perfil-correo">Correo electrónico (no se puede modificar)</label>
-                    <input type="email" id="perfil-correo" name="correo" value="alumno@correo.com" readonly>
+                    <input type="email" id="perfil-correo" name="correo" readonly>
 
                     <label for="perfil-nombre">Nombre</label>
-                    <input type="text" id="perfil-nombre" name="nombre" value="Alumno" required>
+                    <input type="text" id="perfil-nombre" name="nombre" required>
 
                     <label for="perfil-apellidos">Apellidos</label>
-                    <input type="text" id="perfil-apellidos" name="apellidos" value="De Ejemplo" required>
+                    <input type="text" id="perfil-apellidos" name="apellidos" required>
 
                     <label for="perfil-telefono">Teléfono</label>
                     <input type="tel" id="perfil-telefono" name="telefono" placeholder="600123456">
@@ -85,6 +89,8 @@
 
                     <button type="submit" class="boton">Guardar cambios</button>
                 </form>
+
+                <div id="mensaje-perfil" class="oculto" role="alert"></div>
             </section>
         </main>
 

@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/admin-matriculas.js" defer></script>
     </head>
 
     <body>
@@ -82,7 +85,21 @@
                 <section class="contenido-admin">
                     <h1>Gestión de matrículas</h1>
 
+                    <p id="mensaje-admin" class="oculto" role="status"></p>
+
                     <h2>Listado de matrículas</h2>
+                    <form class="filtros" id="form-filtros" action="#" method="get">
+                        <div>
+                            <label for="filtro-estado">Mostrar</label>
+                            <select id="filtro-estado">
+                                <option value="todas">Todas</option>
+                                <option value="Activa">Activas</option>
+                                <option value="Cancelada">Canceladas</option>
+                                <option value="Finalizada">Finalizadas</option>
+                            </select>
+                        </div>
+                    </form>
+                    <p id="contador-admin" class="contador"></p>
                     <div class="tabla-contenedor">
                         <table>
                             <thead>
@@ -94,42 +111,23 @@
                                     <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Ana Martín</td>
-                                    <td>Desarrollo web con HTML y CSS</td>
-                                    <td>20/10/2026</td>
-                                    <td>Activa</td>
-                                    <td><button type="button" class="boton-pequeno boton-peligro">Cancelar</button></td>
-                                </tr>
-                                <tr>
-                                    <td>Pedro Sanz</td>
-                                    <td>Inglés B1</td>
-                                    <td>12/10/2026</td>
-                                    <td>Cancelada</td>
-                                    <td>&mdash;</td>
-                                </tr>
-                            </tbody>
+                            <!-- Filas creadas con JavaScript (js/admin-matriculas.js) a partir del array "matriculas" -->
+                            <tbody id="tabla-admin"></tbody>
                         </table>
                     </div>
 
                     <!-- La fecha y el estado los pondrá la aplicación automáticamente -->
                     <h2>Nueva matrícula</h2>
-                    <form class="formulario-rejilla" action="#" method="get">
+                    <form class="formulario-rejilla" id="form-admin" action="#" method="get">
                         <div>
                             <label for="mat-alumno">Alumno</label>
-                            <select id="mat-alumno" name="alumno">
-                                <option>Ana Martín</option>
-                                <option>Pedro Sanz</option>
-                            </select>
+                            <!-- Opciones creadas con JavaScript: alumnos activos -->
+                            <select id="mat-alumno" name="alumno"></select>
                         </div>
                         <div>
                             <label for="mat-curso">Curso</label>
-                            <select id="mat-curso" name="curso">
-                                <option>Desarrollo web con HTML y CSS</option>
-                                <option>Introducción a JavaScript</option>
-                                <option>Inglés B1</option>
-                            </select>
+                            <!-- Opciones creadas con JavaScript: cursos activos con plazas -->
+                            <select id="mat-curso" name="curso"></select>
                         </div>
                         <div class="ancho-completo">
                             <button type="submit" class="boton">Matricular</button>

@@ -488,6 +488,132 @@ footer p {
 }
 
 
+/* ---------- 11. ESTILOS PARA JAVASCRIPT (microhito 2) ---------- */
+
+/* Clase que usa JavaScript para esconder elementos */
+.oculto {
+    display: none;
+}
+
+/* Cajas de mensajes (éxito y error) que crea JavaScript */
+.mensaje {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 5px solid;
+}
+
+.mensaje ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.mensaje-ok {
+    border-color: #16A34A;
+    background-color: #DCFCE7;
+    color: #14532D;
+}
+
+.mensaje-error {
+    border-color: #DC2626;
+    background-color: #FEE2E2;
+    color: #7F1D1D;
+}
+
+/* Campo de formulario con un error (lo añade JavaScript con classList) */
+.campo-error {
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+}
+
+/* Botón desactivado (por ejemplo, curso sin plazas) */
+.boton:disabled {
+    border-color: #94A3B8;
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Etiquetas de estado en tarjetas y tablas */
+.etiqueta {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background-color: #DCFCE7;
+    color: #14532D;
+}
+
+.etiqueta-aviso {
+    background-color: #FFEDD5;
+    color: #9A3412;
+}
+
+/* Tarjeta de un curso sin plazas */
+.tarjeta.completo {
+    opacity: 0.75;
+}
+
+/* Fila de la tabla que se está editando */
+tr.editando {
+    background-color: #DBEAFE;
+}
+
+/* Texto pequeño con el número de resultados */
+.contador {
+    color: #475569;
+    font-style: italic;
+}
+
+/* Botones de un formulario en la misma línea */
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+
+/* ---------- 12. PREFERENCIAS DE ACCESIBILIDAD ---------- */
+/* JavaScript añade estas clases al <body> desde la página Accesibilidad */
+
+body.fuente-grande {
+    font-size: 1.15rem;
+}
+
+body.fuente-muy-grande {
+    font-size: 1.3rem;
+}
+
+body.tema-oscuro {
+    background-color: #0F172A;
+    color: #E2E8F0;
+}
+
+body.tema-oscuro .bloque,
+body.tema-oscuro .tarjeta,
+body.tema-oscuro .formulario-caja,
+body.tema-oscuro .formulario-rejilla,
+body.tema-oscuro .lateral,
+body.tema-oscuro table {
+    background-color: #1E293B;
+    color: #E2E8F0;
+}
+
+body.alto-contraste {
+    background-color: black;
+    color: yellow;
+}
+
+body.alto-contraste a {
+    color: yellow;
+}
+
+body.alto-contraste .formulario-caja {
+    background-color: black;
+    border: 2px solid yellow;
+}
+
+
 /* ==========================================================
    DISEÑO RESPONSIVE (media queries)
    ========================================================== */

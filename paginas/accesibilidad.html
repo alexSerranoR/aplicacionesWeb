@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/accesibilidad.js" defer></script>
     </head>
 
     <body>
@@ -63,9 +66,10 @@
         <main>
             <section class="formulario-caja">
                 <h1>Accesibilidad</h1>
-                <p>Elige cómo quieres ver la aplicación. Estas opciones se activarán en próximos microhitos.</p>
+                <p>Elige cómo quieres ver la aplicación. Los cambios se aplican al momento para que puedas verlos.</p>
 
-                <form action="#" method="get">
+                <!-- JavaScript escucha el evento "change" de cada opción (js/accesibilidad.js) -->
+                <form id="form-accesibilidad" action="#" method="get">
                     <fieldset>
                         <legend>Tema</legend>
                         <label class="opcion"><input type="radio" name="tema" value="claro" checked> Claro</label>
@@ -88,7 +92,10 @@
                     </fieldset>
 
                     <button type="submit" class="boton">Guardar preferencias</button>
+                    <button type="reset" class="boton">Restablecer</button>
                 </form>
+
+                <div id="mensaje-accesibilidad" class="oculto" role="status"></div>
             </section>
         </main>
 

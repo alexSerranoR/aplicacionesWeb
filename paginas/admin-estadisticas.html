@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/admin-estadisticas.js" defer></script>
     </head>
 
     <body>
@@ -80,38 +83,39 @@
                 </aside>
 
                 <section class="contenido-admin">
-                    <h1>Estadísticas</h1>
-                    <p>Indicadores de la actividad del centro (datos de ejemplo).</p>
+                                        <h1>Estadísticas</h1>
+                    <p>Indicadores calculados con JavaScript a partir de los datos de la aplicación.</p>
 
-                    <!-- Indicadores principales en tarjetas -->
+                    <!-- Los números los calcula y escribe js/admin-estadisticas.js -->
                     <div class="tarjetas">
                         <article class="tarjeta indicador">
                             <h2>Alumnos</h2>
-                            <p class="numero">120</p>
+                            <p class="numero" id="num-alumnos">0</p>
                         </article>
                         <article class="tarjeta indicador">
-                            <h2>Cursos</h2>
-                            <p class="numero">4</p>
+                            <h2>Cursos activos</h2>
+                            <p class="numero" id="num-cursos">0</p>
                         </article>
                         <article class="tarjeta indicador">
                             <h2>Docentes</h2>
-                            <p class="numero">4</p>
+                            <p class="numero" id="num-docentes">0</p>
                         </article>
                         <article class="tarjeta indicador">
                             <h2>Aulas</h2>
-                            <p class="numero">3</p>
+                            <p class="numero" id="num-aulas">0</p>
+                        </article>
+                        <article class="tarjeta indicador">
+                            <h2>Matrículas activas</h2>
+                            <p class="numero" id="num-matriculas">0</p>
+                        </article>
+                        <article class="tarjeta indicador">
+                            <h2>Plazas libres</h2>
+                            <p class="numero" id="num-plazas">0</p>
                         </article>
                     </div>
 
                     <h2>Cursos con más matriculados</h2>
-                    <ol>
-                        <li>Inglés B1 (25 alumnos)</li>
-                        <li>Desarrollo web con HTML y CSS (20 alumnos)</li>
-                        <li>Diseño gráfico básico (18 alumnos)</li>
-                    </ol>
-
-                    <h2>Ocupación media de las aulas</h2>
-                    <p>75 %</p>
+                    <ol id="ranking-cursos"></ol>
                 </section>
 
             </div>

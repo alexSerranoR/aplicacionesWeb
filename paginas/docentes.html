@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/docentes.js" defer></script>
     </head>
 
     <body>
@@ -60,39 +63,29 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-        <main>
+                <main>
             <h1>Docentes</h1>
             <p>Profesorado que imparte los cursos del centro.</p>
 
-            <div class="tarjetas">
-                <article class="tarjeta docente">
-                    <img src="../img/docentes/laura-gomez.svg" alt="Fotografía de Laura Gómez" class="foto-docente">
-                    <h2>Laura Gómez</h2>
-                    <p><strong>Especialidad:</strong> Desarrollo web</p>
-                    <p><strong>Correo:</strong> laura.gomez@centroformacion.es</p>
-                </article>
+            <!-- Filtros: el select de especialidades lo rellena JavaScript con los datos -->
+            <form class="filtros" id="form-filtros" action="#" method="get">
+                <div>
+                    <label for="buscar-docente">Buscar docente</label>
+                    <input type="search" id="buscar-docente" name="buscar" placeholder="Nombre o apellidos">
+                </div>
 
-                <article class="tarjeta docente">
-                    <img src="../img/docentes/carlos-ruiz.svg" alt="Fotografía de Carlos Ruiz" class="foto-docente">
-                    <h2>Carlos Ruiz</h2>
-                    <p><strong>Especialidad:</strong> Programación</p>
-                    <p><strong>Correo:</strong> carlos.ruiz@centroformacion.es</p>
-                </article>
+                <div>
+                    <label for="especialidad">Especialidad</label>
+                    <select id="especialidad" name="especialidad">
+                        <option value="todas">Todas</option>
+                    </select>
+                </div>
+            </form>
 
-                <article class="tarjeta docente">
-                    <img src="../img/docentes/marta-lopez.svg" alt="Fotografía de Marta López" class="foto-docente">
-                    <h2>Marta López</h2>
-                    <p><strong>Especialidad:</strong> Diseño gráfico</p>
-                    <p><strong>Correo:</strong> marta.lopez@centroformacion.es</p>
-                </article>
+            <p id="contador-docentes" class="contador"></p>
 
-                <article class="tarjeta docente">
-                    <img src="../img/docentes/john-smith.svg" alt="Fotografía de John Smith" class="foto-docente">
-                    <h2>John Smith</h2>
-                    <p><strong>Especialidad:</strong> Idiomas</p>
-                    <p><strong>Correo:</strong> john.smith@centroformacion.es</p>
-                </article>
-            </div>
+            <!-- Las tarjetas se crean con JavaScript a partir del array "docentes" -->
+            <div class="tarjetas" id="lista-docentes"></div>
         </main>
 
         <!-- ====================================== -->

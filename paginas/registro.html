@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/registro.js" defer></script>
     </head>
 
     <body>
@@ -65,7 +68,8 @@
                 <h1>Registro de alumno</h1>
 
                 <!-- Formulario de registro con los campos mínimos del enunciado (apartado 4.6) -->
-                <form action="login.html" method="get">
+                <!-- "novalidate": la validación la hace JavaScript (js/registro.js) -->
+                <form id="form-registro" action="login.html" method="get" novalidate>
                     <fieldset>
                         <legend>Datos personales</legend>
 
@@ -91,6 +95,8 @@
 
                     <button type="submit" class="boton">Crear cuenta</button>
                 </form>
+
+                <div id="mensaje-registro" class="oculto" role="alert"></div>
 
                 <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
             </section>

@@ -12,8 +12,11 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript externo (con defer se ejecuta cuando el HTML ya se ha cargado) -->
+        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
+             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
+        <script src="../js/datos.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <script src="../js/detalle-curso.js" defer></script>
     </head>
 
     <body>
@@ -60,41 +63,40 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-        <main>
+                <main>
             <!-- Enlace para volver al catálogo -->
             <p><a href="cursos.html">&larr; Volver al catálogo</a></p>
 
-            <article class="bloque">
-                <img src="../img/cursos/web.svg" alt="Cartel del curso de HTML y CSS" class="detalle-imagen">
-                <h1>Desarrollo web con HTML y CSS</h1>
-                <p>
-                    Curso práctico en el que aprenderás a estructurar páginas con HTML
-                    y a darles estilo con CSS, incluyendo diseño responsive.
-                </p>
+            <!-- Los datos del curso los escribe JavaScript según el id de la URL (detalle-curso.html?id=1) -->
+            <article class="bloque" id="detalle">
+                <img src="../img/cursos/web.svg" alt="" class="detalle-imagen" id="detalle-imagen">
+                <h1 id="detalle-nombre">Cargando curso...</h1>
+                <p id="detalle-descripcion"></p>
 
                 <!-- Lista de definiciones: término (dt) y descripción (dd) -->
                 <dl class="detalle">
                     <dt>Docente</dt>
-                    <dd>Laura Gómez</dd>
+                    <dd id="detalle-docente"></dd>
 
                     <dt>Aula</dt>
-                    <dd>Aula 1 (Edificio A, planta 1)</dd>
+                    <dd id="detalle-aula"></dd>
 
                     <dt>Fechas</dt>
-                    <dd>Del 3 de noviembre al 19 de diciembre de 2026</dd>
+                    <dd id="detalle-fechas"></dd>
 
                     <dt>Horario</dt>
-                    <dd>Lunes y miércoles, de 17:00 a 19:00</dd>
+                    <dd id="detalle-horario"></dd>
 
-                    <dt>Plazas</dt>
-                    <dd>20</dd>
+                    <dt>Plazas libres</dt>
+                    <dd id="detalle-plazas"></dd>
 
                     <dt>Estado</dt>
-                    <dd>Activo</dd>
+                    <dd id="detalle-estado"></dd>
                 </dl>
 
-                <!-- La matrícula real se implementará en los siguientes microhitos -->
-                <a href="mis-matriculas.html" class="boton">Matricularme</a>
+                <p id="mensaje-detalle" class="oculto" role="status"></p>
+
+                <button type="button" class="boton" id="boton-matricular">Matricularme</button>
             </article>
         </main>
 
