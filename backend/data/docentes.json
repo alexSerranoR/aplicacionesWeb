@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "nombre": "Laura",
+    "apellidos": "Gómez",
+    "especialidad": "Desarrollo web",
+    "correo": "laura.gomez@centroformacion.es",
+    "telefono": "600111222",
+    "foto": "laura-gomez.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 2,
+    "nombre": "Carlos",
+    "apellidos": "Ruiz",
+    "especialidad": "Programación",
+    "correo": "carlos.ruiz@centroformacion.es",
+    "telefono": "600333444",
+    "foto": "carlos-ruiz.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 3,
+    "nombre": "Marta",
+    "apellidos": "López",
+    "especialidad": "Diseño gráfico",
+    "correo": "marta.lopez@centroformacion.es",
+    "telefono": "600555666",
+    "foto": "marta-lopez.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 4,
+    "nombre": "John",
+    "apellidos": "Smith",
+    "especialidad": "Idiomas",
+    "correo": "john.smith@centroformacion.es",
+    "telefono": "600777888",
+    "foto": "john-smith.svg",
+    "estado": "Activo"
+  }
+]

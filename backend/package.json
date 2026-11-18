@@ -1,0 +1,14 @@
+{
+  "name": "centro-formacion-backend",
+  "version": "1.0.0",
+  "description": "Backend con Node.js de la aplicación Centro de formación",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [],
+  "author": "Nico y Alex",
+  "license": "ISC"
+}

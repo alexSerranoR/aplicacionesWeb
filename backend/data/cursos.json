@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "nombre": "Desarrollo web con HTML y CSS",
+    "descripcion": "Aprende a crear páginas web desde cero con HTML y CSS, incluido el diseño responsive.",
+    "docenteId": 1,
+    "aulaId": 1,
+    "inicio": "2026-11-03",
+    "fin": "2026-12-19",
+    "horario": "Lunes y miércoles, de 17:00 a 19:00",
+    "plazas": 20,
+    "imagen": "web.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 2,
+    "nombre": "Introducción a JavaScript",
+    "descripcion": "Primeros pasos en la programación del navegador: variables, funciones, DOM y eventos.",
+    "docenteId": 2,
+    "aulaId": 3,
+    "inicio": "2026-11-10",
+    "fin": "2026-12-22",
+    "horario": "Martes y jueves, de 18:00 a 20:00",
+    "plazas": 15,
+    "imagen": "javascript.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 3,
+    "nombre": "Diseño gráfico básico",
+    "descripcion": "Conceptos básicos de color, tipografía y composición.",
+    "docenteId": 3,
+    "aulaId": 2,
+    "inicio": "2026-11-05",
+    "fin": "2026-12-17",
+    "horario": "Jueves, de 16:00 a 19:00",
+    "plazas": 18,
+    "imagen": "diseno.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 4,
+    "nombre": "Inglés B1",
+    "descripcion": "Mejora tu nivel de inglés para el día a día.",
+    "docenteId": 4,
+    "aulaId": 2,
+    "inicio": "2026-11-02",
+    "fin": "2027-01-29",
+    "horario": "Lunes, miércoles y viernes, de 10:00 a 11:30",
+    "plazas": 1,
+    "imagen": "ingles.svg",
+    "estado": "Activo"
+  },
+  {
+    "id": 5,
+    "nombre": "Ofimática básica",
+    "descripcion": "Procesador de textos, hoja de cálculo y presentaciones.",
+    "docenteId": 2,
+    "aulaId": 1,
+    "inicio": "2026-02-16",
+    "fin": "2026-03-27",
+    "horario": "Martes, de 17:00 a 19:00",
+    "plazas": 0,
+    "imagen": "web.svg",
+    "estado": "Inactivo"
+  },
+  {
+    "id": 6,
+    "nombre": "Inglés A2",
+    "descripcion": "Inglés de nivel básico.",
+    "docenteId": 4,
+    "aulaId": 2,
+    "inicio": "2026-01-12",
+    "fin": "2026-03-20",
+    "horario": "Lunes y miércoles, de 10:00 a 11:30",
+    "plazas": 0,
+    "imagen": "ingles.svg",
+    "estado": "Inactivo"
+  }
+]
