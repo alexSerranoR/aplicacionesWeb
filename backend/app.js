@@ -1,62 +1,43 @@
 // ==========================================================
-// app.js - PUNTO DE ENTRADA DEL BACKEND
+// app.js - SERVIDOR EXPRESS DEL CENTRO DE FORMACIÓN
 // ----------------------------------------------------------
-// Se ejecuta desde la terminal con Node.js:
-//     npm start      (o bien: node app.js)
+// Se arranca desde la carpeta backend/ con:  npm start
 //
-// Qué hace:
-//   1. Muestra información del entorno con "process".
-//   2. Lee los ficheros JSON de la carpeta data/ con
-//      readFile (node:fs/promises) y los convierte con JSON.parse.
-//   3. Usa nuestro módulo utils/formatos.js para mostrar
-//      por consola los cursos activos.
-//
-// Todavía NO hay servidor HTTP: eso llega en el siguiente
-// microhito (Express y API REST).
+// Recorrido de una petición:
+//   navegador (fetch) -> app.js -> routes/cursosRouter.js
+//   -> services/cursosService.js -> dao/cursosDAO.js
+//   -> MariaDB -> respuesta JSON
 // ==========================================================
 
-// Módulos nativos de Node.js (no hace falta instalarlos)
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import express from "express";
+import { fileURLToPath } from "node:url";
+import cursosRouter from "./routes/cursosRouter.js";
 
-// Módulo propio
-import { formatearFecha, nombreDocente } from "./utils/formatos.js";
-
-
-// ---------- 1. Información del entorno ----------
-console.log("=== Centro de formación · Backend con Node.js ===");
-console.log("Versión de Node.js:", process.version);
-console.log("Carpeta actual:", process.cwd());
-console.log("");
+const app = express();
+const PORT = process.env.PORT || 3000;   // PORT viene de .env (lo carga config/db.js)
 
 
-// ---------- 2. Leer los datos de los ficheros JSON ----------
-try {
-    // join construye la ruta: data/cursos.json
-    const textoCursos = await readFile(join("data", "cursos.json"), "utf8");
-    const textoDocentes = await readFile(join("data", "docentes.json"), "utf8");
-
-    // JSON.parse convierte el texto en arrays de objetos
-    const cursos = JSON.parse(textoCursos);
-    const docentes = JSON.parse(textoDocentes);
+// ---------- 1. FRONTEND COMO ARCHIVOS ESTÁTICOS ----------
+// La carpeta del frontend es la de arriba de backend/ (".."),
+// así la página y la API están en el mismo servidor y el
+// fetch puede usar la ruta relativa "/api/cursos".
+const carpetaFrontend = fileURLToPath(new URL("..", import.meta.url));
+app.use(express.static(carpetaFrontend));
 
 
-    // ---------- 3. Mostrar los cursos activos ----------
-    const activos = cursos.filter((curso) => curso.estado === "Activo");
+// ---------- 2. RUTAS DE LA API ----------
+app.use("/api/cursos", cursosRouter);
 
-    console.log("Cursos activos (" + activos.length + " de " + cursos.length + "):");
 
-    activos.forEach((curso) => {
-        console.log("- " + curso.nombre);
-        console.log("    Docente: " + nombreDocente(docentes, curso.docenteId));
-        console.log("    Fechas: " + formatearFecha(curso.inicio) + " - " + formatearFecha(curso.fin));
-        console.log("    Plazas libres: " + curso.plazas);
-    });
+// ---------- 3. RUTA INEXISTENTE DE LA API: 404 ----------
+app.use("/api", (req, res) => {
+    res.status(404).json({ error: "Ruta no encontrada." });
+});
 
-    console.log("");
-    console.log("Docentes registrados:", docentes.length);
 
-} catch (error) {
-    // Por ejemplo, si falta un fichero o el JSON está mal escrito
-    console.log("Error al leer los datos:", error.message);
-}
+// ---------- 4. ARRANCAR EL SERVIDOR ----------
+app.listen(PORT, () => {
+    console.log(`Servidor escuchando en http://localhost:${PORT}`);
+    console.log(`Catálogo: http://localhost:${PORT}/paginas/cursos.html`);
+    console.log(`API:      http://localhost:${PORT}/api/cursos`);
+});

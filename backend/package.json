@@ -10,5 +10,10 @@
   },
   "keywords": [],
   "author": "Nico y Alex",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "mysql2": "^3.24.6"
+  }
 }

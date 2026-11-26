@@ -12,9 +12,8 @@
         <!-- Favicon -->
         <link rel="icon" href="../img/favicon.png" type="image/png">
 
-        <!-- JavaScript: primero los datos, después las funciones comunes y por último el de esta página.
-             Con defer se ejecutan en este orden cuando el HTML ya se ha cargado. -->
-        <script src="../js/datos.js" defer></script>
+        <!-- JavaScript: primero las funciones comunes y después el de esta página.
+             Los cursos ya NO vienen de datos.js: cursos.js los pide al servidor con fetch. -->
         <script src="../js/main.js" defer></script>
         <script src="../js/cursos.js" defer></script>
     </head>
@@ -63,7 +62,7 @@
         <!-- CONTENIDO PRINCIPAL                    -->
         <!-- ====================================== -->
 
-                <main>
+        <main>
             <h1>Catálogo de cursos</h1>
             <p>Estos son los cursos que ofrece el centro este cuatrimestre.</p>
 
@@ -84,21 +83,15 @@
                 </div>
             </form>
 
-            <!-- Mensaje con el resultado de matricularse (lo rellena JavaScript) -->
-            <p id="mensaje-cursos" class="oculto" role="status"></p>
+            <!-- Mensaje de error si la API no responde (lo rellena JavaScript) -->
+            <p id="mensaje-cursos" class="oculto" role="alert"></p>
 
             <!-- Número de cursos que se están mostrando -->
             <p id="contador-cursos" class="contador"></p>
 
-            <!-- Contenedor vacío: las tarjetas se crean con JavaScript a partir del array "cursos" -->
+            <!-- Contenedor vacío: las tarjetas se crean con JavaScript con los cursos que devuelve GET /api/cursos -->
             <div class="tarjetas" id="lista-cursos"></div>
 
-            <!-- Resumen con las matrículas activas del alumno (se actualiza al matricularse) -->
-            <section class="bloque" id="resumen" aria-live="polite">
-                <h2>Tus cursos activos</h2>
-                <ul id="resumen-lista"></ul>
-                <a href="mis-matriculas.html">Ver todas mis matrículas</a>
-            </section>
         </main>
 
         <!-- ====================================== -->

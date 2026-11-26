@@ -1,23 +1,37 @@
 // ==========================================================
 // cursos.js - CATÁLOGO DE CURSOS (paginas/cursos.html)
 // ----------------------------------------------------------
-// 1. Crea las tarjetas de los cursos a partir del array "cursos".
-// 2. Filtra las tarjetas al escribir en el buscador o cambiar el estado.
-// 3. Permite matricularse con el botón de cada tarjeta.
+// 1. Pide los cursos al servidor con fetch("/api/cursos").
+//    El servidor los lee de MariaDB y los devuelve en JSON.
+// 2. Crea las tarjetas con el DOM (textContent, sin innerHTML
+//    para los datos que llegan de la API).
+// 3. Filtra las tarjetas con el buscador y el select de estado.
+// 4. Si la API no responde, muestra un mensaje de error.
 // ==========================================================
 
 
-// ---------- 1. SELECCIONAMOS LOS ELEMENTOS DEL DOM ----------
+// ---------- 1. ELEMENTOS DEL DOM Y DATOS ----------
 const listaCursos = document.querySelector("#lista-cursos");
 const formFiltros = document.querySelector("#form-filtros");
 const inputBuscar = document.querySelector("#buscar");
 const selectEstado = document.querySelector("#estado");
 const contador = document.querySelector("#contador-cursos");
 const mensaje = document.querySelector("#mensaje-cursos");
-const resumenLista = document.querySelector("#resumen-lista");
+
+// Aquí guardamos los cursos que devuelve la API
+let cursosApi = [];
 
 
 // ---------- 2. FUNCIONES QUE CREAN EL HTML ----------
+
+// Crea un <p> con una etiqueta en negrita y un valor: "Docente: Laura Gómez"
+function crearDato(etiqueta, valor) {
+    const parrafo = document.createElement("p");
+    const negrita = document.createElement("strong");
+    negrita.textContent = `${etiqueta}: `;
+    parrafo.append(negrita, valor);
+    return parrafo;
+}
 
 // Crea y devuelve el <article> de un curso
 function crearTarjetaCurso(curso) {
@@ -25,12 +39,13 @@ function crearTarjetaCurso(curso) {
     tarjeta.classList.add("tarjeta");
 
     // Si no quedan plazas le añadimos una clase para verlo distinto
-    if (curso.plazas === 0) {
+    if (curso.plazas_libres <= 0) {
         tarjeta.classList.add("completo");
     }
 
+    // En la BD la imagen es una ruta relativa: "img/cursos/web.svg"
     const imagen = document.createElement("img");
-    imagen.src = `../img/cursos/${curso.imagen}`;
+    imagen.src = `../${curso.imagen}`;
     imagen.alt = `Cartel del curso ${curso.nombre}`;
     imagen.classList.add("tarjeta-imagen");
 
@@ -40,74 +55,49 @@ function crearTarjetaCurso(curso) {
     const descripcion = document.createElement("p");
     descripcion.textContent = curso.descripcion;
 
-    const docente = document.createElement("p");
-    docente.innerHTML = "<strong>Docente:</strong> ";
-    docente.append(nombreDocente(curso.docenteId));
+    const docente = crearDato("Docente", curso.docente);
+    const aula = crearDato("Aula", curso.aula);
+    const fechas = crearDato("Fechas", `${formatearFecha(curso.fecha_inicio)} - ${formatearFecha(curso.fecha_fin)}`);
 
-    const plazas = document.createElement("p");
-    plazas.innerHTML = "<strong>Plazas libres:</strong> ";
     const etiqueta = document.createElement("span");
     etiqueta.classList.add("etiqueta");
-    if (curso.plazas === 0) {
+    if (curso.plazas_libres <= 0) {
         etiqueta.textContent = "Completo";
         etiqueta.classList.add("etiqueta-aviso");
     } else {
-        etiqueta.textContent = curso.plazas;
+        etiqueta.textContent = `${curso.plazas_libres} de ${curso.plazas}`;
     }
-    plazas.appendChild(etiqueta);
+    const plazas = crearDato("Plazas libres", etiqueta);
 
-    // Enlace al detalle: en la URL pasamos el id del curso (?id=2)
-    const enlace = document.createElement("a");
-    enlace.href = `detalle-curso.html?id=${curso.id}`;
-    enlace.classList.add("boton");
-    enlace.textContent = "Ver detalle";
-
-    // Botón de matrícula: guardamos el id del curso en data-id
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.classList.add("boton", "btn-matricular");
-    boton.dataset.id = curso.id;
-    boton.textContent = "Matricularme";
-    if (curso.plazas === 0) {
-        boton.disabled = true;
-    }
-
-    const botones = document.createElement("div");
-    botones.classList.add("botones");
-    botones.append(enlace, boton);
-
-    tarjeta.append(imagen, titulo, descripcion, docente, plazas, botones);
+    tarjeta.append(imagen, titulo, descripcion, docente, aula, fechas, plazas);
     return tarjeta;
 }
 
-// Pinta en la página los cursos que cumplen los filtros
+// Pinta en la página los cursos activos que cumplen los filtros
 function pintarCursos() {
-    // Leemos lo que ha escrito/elegido el usuario
     const texto = inputBuscar.value.trim().toLowerCase();
     const estado = selectEstado.value;
 
-    // filter() se queda solo con los cursos que cumplen las condiciones
-    const cursosActivos = cursos.filter((curso) => curso.estado === "Activo");
+    // En la BD el estado es 'activo' o 'inactivo'
+    const cursosActivos = cursosApi.filter((curso) => curso.estado === "activo");
     const filtrados = cursosActivos.filter((curso) => {
         const coincideTexto = curso.nombre.toLowerCase().includes(texto);
 
         let coincideEstado = true;
         if (estado === "activo") {
-            coincideEstado = curso.plazas > 0;
+            coincideEstado = curso.plazas_libres > 0;
         } else if (estado === "completo") {
-            coincideEstado = curso.plazas === 0;
+            coincideEstado = curso.plazas_libres <= 0;
         }
 
         return coincideTexto && coincideEstado;
     });
 
-    // Vaciamos el contenedor y añadimos una tarjeta por curso
     listaCursos.textContent = "";
     filtrados.forEach((curso) => {
         listaCursos.appendChild(crearTarjetaCurso(curso));
     });
 
-    // Si no hay resultados lo indicamos
     if (filtrados.length === 0) {
         const aviso = document.createElement("p");
         aviso.textContent = "No hay cursos que coincidan con la búsqueda.";
@@ -117,33 +107,36 @@ function pintarCursos() {
     contador.textContent = `Mostrando ${filtrados.length} de ${cursosActivos.length} cursos.`;
 }
 
-// Pinta la lista de cursos en los que está matriculado el alumno
-function pintarResumen() {
-    resumenLista.textContent = "";
 
-    const misMatriculas = matriculas.filter((m) => m.usuarioId === ID_USUARIO_ACTUAL && m.estado === "Activa");
+// ---------- 3. PEDIR LOS CURSOS A LA API CON FETCH ----------
+function cargarCursos() {
+    contador.textContent = "Cargando cursos...";
 
-    if (misMatriculas.length === 0) {
-        const item = document.createElement("li");
-        item.textContent = "Todavía no estás matriculado en ningún curso.";
-        resumenLista.appendChild(item);
-        return;
-    }
-
-    misMatriculas.forEach((matricula) => {
-        const item = document.createElement("li");
-        item.textContent = `${nombreCurso(matricula.cursoId)} (desde el ${formatearFecha(matricula.fecha)})`;
-        resumenLista.appendChild(item);
-    });
+    fetch("/api/cursos")
+        .then((respuesta) => {
+            // Si el servidor responde con error (500, 404...) lo tratamos como fallo
+            if (!respuesta.ok) {
+                throw new Error(`Error HTTP ${respuesta.status}`);
+            }
+            return respuesta.json();
+        })
+        .then((cursos) => {
+            cursosApi = cursos;
+            ocultarMensaje(mensaje);
+            pintarCursos();
+        })
+        .catch((error) => {
+            // El servidor no está arrancado, MariaDB no responde...
+            console.log("No se pudo cargar el catálogo:", error.message);
+            contador.textContent = "";
+            listaCursos.textContent = "";
+            mostrarMensaje(mensaje, "No se ha podido cargar el catálogo de cursos. Comprueba que el servidor y MariaDB están arrancados.", "error");
+        });
 }
 
 
-// ---------- 3. EVENTOS ----------
-
-// "input" salta cada vez que se escribe una letra en el buscador
+// ---------- 4. EVENTOS ----------
 inputBuscar.addEventListener("input", pintarCursos);
-
-// "change" salta cuando se elige otra opción del select
 selectEstado.addEventListener("change", pintarCursos);
 
 // Si se pulsa Intro en el buscador, evitamos que el formulario recargue la página
@@ -151,29 +144,6 @@ formFiltros.addEventListener("submit", (event) => {
     event.preventDefault();
 });
 
-// DELEGACIÓN DE EVENTOS: un solo "click" en el contenedor de las tarjetas.
-// Con closest() averiguamos si se ha pulsado un botón "Matricularme".
-listaCursos.addEventListener("click", (event) => {
-    const boton = event.target.closest(".btn-matricular");
-    if (!boton) {
-        return;
-    }
 
-    const idCurso = Number(boton.dataset.id);
-    const error = matricular(ID_USUARIO_ACTUAL, idCurso);
-
-    if (error === "") {
-        mostrarMensaje(mensaje, `Te has matriculado en "${nombreCurso(idCurso)}".`, "ok");
-    } else {
-        mostrarMensaje(mensaje, error, "error");
-    }
-
-    // Los datos han cambiado (plazas y matrículas): volvemos a pintar
-    pintarCursos();
-    pintarResumen();
-});
-
-
-// ---------- 4. AL CARGAR LA PÁGINA ----------
-pintarCursos();
-pintarResumen();
+// ---------- 5. AL CARGAR LA PÁGINA ----------
+cargarCursos();
