@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Accesibilidad | Centro de Formación</title>
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="icon" href="../img/favicon.png" type="image/png">
+        <script src="../js/main.js" defer></script>
+        <script src="../js/accesibilidad.js" defer></script>
+    </head>
+
+    <body>
+        <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+        <!-- cabecera -->
+        <header class="cabecera">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="CFORMA Centro de Formación">
+            </a>
+            <div class="acceso" id="zona-usuario">
+                <a href="login.html" class="boton boton-secundario">Iniciar sesión</a>
+                <a href="registro.html" class="boton">Registrarse</a>
+            </div>
+        </header>
+
+        <!-- menú -->
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="docentes.html">Docentes</a></li>
+                <li><a href="aulas.html">Aulas</a></li>
+                <li><a href="mis-matriculas.html">Mis matrículas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="accesibilidad.html" class="activo" aria-current="page">Accesibilidad</a></li>
+                <li id="menu-admin" class="oculto"><a href="administracion.html">Administración</a></li>
+                <li><a href="cerrar-sesion.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido">
+
+            <section class="formulario-caja">
+                <h1>Accesibilidad</h1>
+                <p>Elige cómo quieres ver la aplicación. Los cambios se guardan en este navegador y se aplican en todas las páginas.</p>
+                <form id="form-accesibilidad">
+                    <fieldset>
+                        <legend>Tema</legend>
+                        <label class="opcion"><input type="radio" name="tema" value="claro" checked> Claro</label>
+                        <label class="opcion"><input type="radio" name="tema" value="oscuro"> Oscuro</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Tamaño de letra</legend>
+                        <label for="tamano">Tamaño</label>
+                        <select id="tamano" name="tamano">
+                            <option value="normal">Normal</option>
+                            <option value="grande">Grande</option>
+                            <option value="muy-grande">Muy grande</option>
+                        </select>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Contraste</legend>
+                        <label class="opcion"><input type="checkbox" name="contraste" id="contraste"> Alto contraste</label>
+                    </fieldset>
+
+                    <button type="reset" class="boton">Restablecer</button>
+                </form>
+                <div id="mensaje" class="oculto" role="status"></div>
+            </section>
+
+            <section class="bloque">
+                <h2>Declaración de accesibilidad</h2>
+                <ul>
+                    <li>Toda la aplicación se puede usar con el teclado. Con Tab se recorren los enlaces y botones, y el primer enlace permite saltar al contenido.</li>
+                    <li>Las páginas usan etiquetas semánticas (header, nav, main y footer) y todas las imágenes tienen texto alternativo.</li>
+                    <li>Los formularios tienen etiquetas en cada campo y los errores se explican con texto, no solo con color.</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- pie de página -->
+        <footer>
+            <p>&copy; 2026 Centro de Formación CFORMA. Práctica de Aplicaciones Web de Nico y Alex.</p>
+            <ul class="redes" aria-label="Enlaces del pie">
+                <li><a href="accesibilidad.html">Accesibilidad</a></li>
+                <li><a href="mailto:info@cforma.test">info@cforma.test</a></li>
+            </ul>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Aulas | Centro de Formación</title>
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="icon" href="../img/favicon.png" type="image/png">
+        <script src="../js/main.js" defer></script>
+        <script src="../js/aulas.js" defer></script>
+    </head>
+
+    <body>
+        <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+        <!-- cabecera -->
+        <header class="cabecera">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="CFORMA Centro de Formación">
+            </a>
+            <div class="acceso" id="zona-usuario">
+                <a href="login.html" class="boton boton-secundario">Iniciar sesión</a>
+                <a href="registro.html" class="boton">Registrarse</a>
+            </div>
+        </header>
+
+        <!-- menú -->
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="docentes.html">Docentes</a></li>
+                <li><a href="aulas.html" class="activo" aria-current="page">Aulas</a></li>
+                <li><a href="mis-matriculas.html">Mis matrículas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="accesibilidad.html">Accesibilidad</a></li>
+                <li id="menu-admin" class="oculto"><a href="administracion.html">Administración</a></li>
+                <li><a href="cerrar-sesion.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido">
+
+            <h1>Aulas</h1>
+            <p>Espacios del centro donde se imparten los cursos.</p>
+
+            <form class="filtros" id="form-filtros">
+                <label class="opcion"><input type="checkbox" id="solo-activas"> Mostrar solo las aulas activas</label>
+            </form>
+
+            <div id="mensaje" class="oculto" role="alert"></div>
+            <div class="tabla-contenedor">
+                <table>
+                    <caption>Listado de aulas</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Edificio</th>
+                            <th scope="col">Planta</th>
+                            <th scope="col">Capacidad</th>
+                            <th scope="col">Equipamiento</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-aulas"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- pie de página -->
+        <footer>
+            <p>&copy; 2026 Centro de Formación CFORMA. Práctica de Aplicaciones Web de Nico y Alex.</p>
+            <ul class="redes" aria-label="Enlaces del pie">
+                <li><a href="accesibilidad.html">Accesibilidad</a></li>
+                <li><a href="mailto:info@cforma.test">info@cforma.test</a></li>
+            </ul>
+        </footer>
+    </body>
+</html>

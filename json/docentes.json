@@ -1,0 +1,18 @@
+[
+    {
+        "id_docente": 13,
+        "nombre": "Raquel Herrera",
+        "email": "raquel.herrera@cforma.test",
+        "especialidad": "Desarrollo móvil",
+        "telefono": "600 013 113",
+        "activo": 1
+    },
+    {
+        "id_docente": 14,
+        "nombre": "Tomás Varela",
+        "email": "tomas.varela@cforma.test",
+        "especialidad": "Redes",
+        "telefono": "600 014 114",
+        "activo": 1
+    }
+]

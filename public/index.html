@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inicio | Centro de Formación</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="icon" href="img/favicon.png" type="image/png">
+        <script src="js/main.js" defer></script>
+    </head>
+
+    <body>
+        <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+        <!-- cabecera -->
+        <header class="cabecera">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="CFORMA Centro de Formación">
+            </a>
+            <div class="acceso" id="zona-usuario">
+                <a href="paginas/login.html" class="boton boton-secundario">Iniciar sesión</a>
+                <a href="paginas/registro.html" class="boton">Registrarse</a>
+            </div>
+        </header>
+
+        <!-- menú -->
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="index.html" class="activo" aria-current="page">Inicio</a></li>
+                <li><a href="paginas/cursos.html">Cursos</a></li>
+                <li><a href="paginas/docentes.html">Docentes</a></li>
+                <li><a href="paginas/aulas.html">Aulas</a></li>
+                <li><a href="paginas/mis-matriculas.html">Mis matrículas</a></li>
+                <li><a href="paginas/perfil.html">Perfil</a></li>
+                <li><a href="paginas/accesibilidad.html">Accesibilidad</a></li>
+                <li id="menu-admin" class="oculto"><a href="paginas/administracion.html">Administración</a></li>
+                <li><a href="paginas/cerrar-sesion.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido">
+
+            <section class="hero">
+                <div class="hero-texto">
+                    <h1>Bienvenido al Centro de Formación</h1>
+                    <p>Consulta nuestra oferta de cursos, conoce a los docentes y matricúlate desde cualquier dispositivo.</p>
+                    <a href="paginas/cursos.html" class="boton boton-claro">Ver cursos</a>
+                </div>
+                <img src="img/banner.jpg" alt="Edificio del centro CFORMA con el lema Aprende hoy, construye tu mañana">
+            </section>
+
+            <section>
+                <h2>¿Qué puedes hacer?</h2>
+                <div class="tarjetas">
+                    <article class="tarjeta">
+                        <h3>Consultar cursos</h3>
+                        <p>Busca en el catálogo y mira el detalle de cada curso.</p>
+                        <a href="paginas/cursos.html" class="boton">Ir a cursos</a>
+                    </article>
+                    <article class="tarjeta">
+                        <h3>Conocer a los docentes</h3>
+                        <p>Descubre quién imparte cada curso y su especialidad.</p>
+                        <a href="paginas/docentes.html" class="boton">Ir a docentes</a>
+                    </article>
+                    <article class="tarjeta">
+                        <h3>Ver las aulas</h3>
+                        <p>Consulta los espacios del centro y su equipamiento.</p>
+                        <a href="paginas/aulas.html" class="boton">Ir a aulas</a>
+                    </article>
+                    <article class="tarjeta">
+                        <h3>Gestionar tus matrículas</h3>
+                        <p>Revisa tus cursos activos y tu historial.</p>
+                        <a href="paginas/mis-matriculas.html" class="boton">Mis matrículas</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="bloque">
+                <h2>Sobre el centro</h2>
+                <p>Ofrecemos cursos presenciales de desarrollo web, bases de datos, ciberseguridad, diseño y mucho más.</p>
+                <ul>
+                    <li><strong>Dirección:</strong> Calle Ejemplo 123, Madrid</li>
+                    <li><strong>Horario:</strong> de lunes a viernes, de 9:00 a 21:00</li>
+                    <li><strong>Correo:</strong> <a href="mailto:info@cforma.test">info@cforma.test</a></li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- pie de página -->
+        <footer>
+            <p>&copy; 2026 Centro de Formación CFORMA. Práctica de Aplicaciones Web de Nico y Alex.</p>
+            <ul class="redes" aria-label="Enlaces del pie">
+                <li><a href="paginas/accesibilidad.html">Accesibilidad</a></li>
+                <li><a href="mailto:info@cforma.test">info@cforma.test</a></li>
+            </ul>
+        </footer>
+    </body>
+</html>

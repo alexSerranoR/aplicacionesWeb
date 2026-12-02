@@ -1,0 +1,20 @@
+[
+    {
+        "id_aula": 9,
+        "nombre": "Aula 103",
+        "edificio": "Edificio A",
+        "planta": "1",
+        "capacidad": 22,
+        "equipamiento": "Proyector, wifi",
+        "estado": "activa"
+    },
+    {
+        "id_aula": 10,
+        "nombre": "Laboratorio 3",
+        "edificio": "Edificio B",
+        "planta": "2",
+        "capacidad": 18,
+        "equipamiento": "18 ordenadores",
+        "estado": "activa"
+    }
+]

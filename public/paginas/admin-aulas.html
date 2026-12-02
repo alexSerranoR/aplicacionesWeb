@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de aulas | Centro de Formación</title>
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="icon" href="../img/favicon.png" type="image/png">
+        <script src="../js/main.js" defer></script>
+        <script src="../js/admin-aulas.js" defer></script>
+    </head>
+
+    <body>
+        <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+        <!-- cabecera -->
+        <header class="cabecera">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="CFORMA Centro de Formación">
+            </a>
+            <div class="acceso" id="zona-usuario">
+                <a href="login.html" class="boton boton-secundario">Iniciar sesión</a>
+                <a href="registro.html" class="boton">Registrarse</a>
+            </div>
+        </header>
+
+        <!-- menú -->
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="docentes.html">Docentes</a></li>
+                <li><a href="aulas.html">Aulas</a></li>
+                <li><a href="mis-matriculas.html">Mis matrículas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="accesibilidad.html">Accesibilidad</a></li>
+                <li id="menu-admin" class="oculto"><a href="administracion.html" class="activo" aria-current="page">Administración</a></li>
+                <li><a href="cerrar-sesion.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido">
+            <div class="contenedor-admin">
+                <aside class="lateral" aria-label="Menú de administración">
+                    <h2>Administración</h2>
+                    <ul>
+                        <li><a href="administracion.html">Panel principal</a></li>
+                        <li><a href="admin-cursos.html">Gestión de cursos</a></li>
+                        <li><a href="admin-docentes.html">Gestión de docentes</a></li>
+                        <li><a href="admin-aulas.html" class="activo" aria-current="page">Gestión de aulas</a></li>
+                        <li><a href="admin-usuarios.html">Gestión de usuarios</a></li>
+                        <li><a href="admin-matriculas.html">Gestión de matrículas</a></li>
+                        <li><a href="admin-importar.html">Importar datos</a></li>
+                        <li><a href="admin-estadisticas.html">Estadísticas</a></li>
+                    </ul>
+                </aside>
+
+                <section class="contenido-admin">
+                    <nav aria-label="Migas de pan">
+                        <ol class="migas">
+                            <li><a href="../index.html">Inicio</a></li>
+                            <li><a href="administracion.html">Administración</a></li>
+                            <li aria-current="page">Gestión de aulas</li>
+                        </ol>
+                    </nav>
+                    <h1>Gestión de aulas</h1>
+
+                    <div id="mensaje" class="oculto" role="alert"></div>
+
+                    <h2>Listado de aulas</h2>
+                    <p id="contador" class="contador"></p>
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Edificio</th>
+                                    <th scope="col">Planta</th>
+                                    <th scope="col">Capacidad</th>
+                                    <th scope="col">Cursos</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla"></tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="titulo-formulario">Nueva aula</h2>
+                    <form class="formulario-rejilla" id="formulario" novalidate>
+                        <div>
+                            <label for="aula-nombre">Nombre</label>
+                            <input type="text" id="aula-nombre" name="nombre" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="aula-edificio">Edificio</label>
+                            <input type="text" id="aula-edificio" name="edificio" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="aula-planta">Planta</label>
+                            <input type="text" id="aula-planta" name="planta" maxlength="20">
+                        </div>
+                        <div>
+                            <label for="aula-capacidad">Capacidad</label>
+                            <input type="number" id="aula-capacidad" name="capacidad" min="1" required>
+                        </div>
+                        <div>
+                            <label for="aula-estado">Estado</label>
+                            <select id="aula-estado" name="estado">
+                                <option value="activa">Activa</option>
+                                <option value="inactiva">Inactiva</option>
+                            </select>
+                        </div>
+                        <div class="ancho-completo">
+                            <label for="aula-equipamiento">Equipamiento</label>
+                            <textarea id="aula-equipamiento" name="equipamiento" rows="2"></textarea>
+                        </div>
+                        <div class="ancho-completo botones">
+                            <button type="submit" class="boton" id="boton-guardar">Guardar aula</button>
+                            <button type="button" class="boton boton-secundario oculto" id="boton-cancelar">Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <!-- pie de página -->
+        <footer>
+            <p>&copy; 2026 Centro de Formación CFORMA. Práctica de Aplicaciones Web de Nico y Alex.</p>
+            <ul class="redes" aria-label="Enlaces del pie">
+                <li><a href="accesibilidad.html">Accesibilidad</a></li>
+                <li><a href="mailto:info@cforma.test">info@cforma.test</a></li>
+            </ul>
+        </footer>
+    </body>
+</html>

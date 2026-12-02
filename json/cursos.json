@@ -1,0 +1,26 @@
+[
+    {
+        "id_curso": 9,
+        "id_docente": 13,
+        "id_aula": 9,
+        "nombre": "Desarrollo de apps móviles",
+        "descripcion": "Primeras aplicaciones para Android e iOS.",
+        "fecha_inicio": "2027-04-12",
+        "fecha_fin": "2027-06-11",
+        "horario": "Martes y jueves 18:00-20:00",
+        "plazas": 20,
+        "estado": "activo"
+    },
+    {
+        "id_curso": 10,
+        "id_docente": 14,
+        "id_aula": 10,
+        "nombre": "Redes de ordenadores",
+        "descripcion": "Direcciones IP, routers y configuración básica de redes.",
+        "fecha_inicio": "2027-02-15",
+        "fecha_fin": "2027-04-23",
+        "horario": "Lunes 16:00-19:00",
+        "plazas": 18,
+        "estado": "activo"
+    }
+]
